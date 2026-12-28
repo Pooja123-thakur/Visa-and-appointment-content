@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schengen Visa Appointment Slots, Booking &amp; Alerts</title>
+<meta name="description" content="Check reported Schengen visa appointment slots by residence and destination. Compare booking assistance from USD 100 and alerts from USD 5.">
+<meta property="og:title" content="Schengen Visa Appointment Slots, Booking &amp; Alerts">
+<meta property="og:description" content="Check reported Schengen visa appointment slots by residence and destination. Compare booking assistance from USD 100 and alerts from USD 5.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--blue:#2563eb;--blue-d:#1d4ed8;--ink:#0f172a;--text:#475569;--mute:#64748b;--line:#e5e7eb;--soft:#f8fafc;--tint:#eff6ff;--green:#047857;--amber:#b45309;--navy:#0b2a5b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font:400 16px/1.65 "Inter Variable",Inter,system-ui,sans-serif;color:var(--text);background:#fff}
+h1,h2,h3,h4{font-family:"Manrope Variable",Manrope,"Inter Variable",sans-serif;color:var(--ink);line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sec{padding:64px 0}.alt{background:var(--soft)}
+.sec h2{color:var(--blue);font-size:clamp(23px,3vw,29px);font-weight:700}
+.sub{margin-top:8px;max-width:68ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:9px;border:1.5px solid transparent;font-weight:600;font-size:15px;line-height:1.25;text-decoration:none;background:none}
+.pri{background:var(--blue);color:#fff}.pri:hover{background:var(--blue-d)}
+.out{border-color:#cbd5e1;color:#334155;background:#fff}.out:hover{border-color:var(--blue);color:var(--blue)}
+.out .fa-bell{color:#f59e0b}
+.link{border:0;background:none;padding:8px 0;color:var(--blue);font-weight:600;font-size:14.5px;text-align:left}.link:hover{text-decoration:underline}
+.flag{width:34px;height:25px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px #0f172a1f;flex:none}
+
+/* PREVIEW BAR – delete before going live */
+.pv{background:#0f172a;color:#e2e8f0;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;padding:7px 14px}
+.pv button{border:1px solid #475569;background:none;color:#e2e8f0;border-radius:6px;padding:4px 11px}
+.pv button[aria-pressed=true]{background:#fff;color:#0f172a}
+.pv label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.mark [data-chg]{outline:2px dashed #db2777;outline-offset:5px;position:relative}
+.mark [data-chg]::after{content:attr(data-chg);position:absolute;right:0;top:-27px;background:#db2777;color:#fff;font:600 11.5px/1 "Inter Variable",sans-serif;padding:5px 8px;border-radius:4px;z-index:3;white-space:nowrap}
+
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+header img{height:50px;display:block}.menu{border:0;background:none;font-size:21px;width:44px;height:44px;color:var(--ink)}
+.pt{background:var(--blue);color:#fff;border:0;border-radius:9px;font-weight:700;width:44px;height:40px}
+
+/* HERO */
+.hero{background:linear-gradient(110deg,#f8faff 0%,#e8efff 55%,#cfe3fb 100%);padding:52px 0 92px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(31px,4.4vw,46px);font-weight:800;letter-spacing:-.02em}h1 span{color:var(--blue)}
+.hero .lead{margin:16px 0 22px;font-size:17px;max-width:54ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:#fff;border-radius:9px;padding:9px 14px;font-weight:600;font-size:14px;color:var(--ink);box-shadow:0 3px 10px #1e3a8a12}
+.chips i{color:var(--blue);margin-right:8px}
+.finder{background:#fff;border-radius:16px;padding:24px;box-shadow:0 14px 40px #1e3a8a24}
+.finder h2{font-size:19px;margin-bottom:12px}
+label.f{display:block;font-weight:600;font-size:14.5px;color:var(--ink);margin:12px 0 5px}
+.in{width:100%;min-height:46px;border:1px solid #cbd5e1;border-radius:9px;padding:9px 13px;background:#fff;color:var(--ink)}
+.finder .btn{width:100%;margin-top:16px;min-height:50px}
+.hint{margin-top:14px;padding:11px 13px;border-radius:9px;font-size:14.5px;line-height:1.5;display:flex;gap:10px}
+.hint i{margin-top:4px}.hint.live{background:#ecfdf5;color:#065f46}.hint.res{background:#fffbeb;color:#92400e}
+.strip{margin-top:-52px;position:relative}
+.strip>div{background:#fff;border-radius:16px;box-shadow:0 10px 34px #0f172a17;padding:24px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.strip section{display:flex;gap:14px}.ic{width:44px;height:44px;border-radius:10px;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-size:18px;flex:none}
+.strip h3{font-size:16px}.strip p{font-size:14px;line-height:1.5;margin-top:3px}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:28px}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px #0f172a17;display:flex;flex-direction:column}
+.pic{position:relative;height:190px;overflow:hidden}.c3 .pic{height:130px}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 35%,#0f172ab8)}
+.pic h3{position:absolute;left:16px;bottom:11px;color:#fff;font-size:18px;z-index:1}
+.badge{position:absolute;right:11px;top:11px;z-index:1;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:700;background:#fff;color:#334155}
+.badge.g{background:#047857;color:#fff}
+.body{padding:15px 16px 16px;font-size:15px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body b{color:var(--ink)}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.c3 .acts .btn{flex:1}
+.c3 .body{gap:6px}
+.center{text-align:center;margin-top:28px}
+
+/* SAMPLE ALERT */
+.sample{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1fr 1.05fr;gap:32px;padding:26px;align-items:center}
+.sample h3{font-size:19px}.sample p{margin-top:8px}
+.mail{border:1px solid var(--line);border-radius:11px;background:var(--soft);padding:16px 18px;font-size:14.5px}
+.mail .t{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.mail strong{display:block;color:var(--ink);font-size:16px;margin:8px 0 6px}
+.mail dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}.mail dt{color:var(--mute)}.mail dd{margin:0;color:var(--ink);font-weight:600}
+
+/* OPTIONS */
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:22px;background:#fff;display:flex;flex-direction:column}
+.opt h3{font-size:18px}.opt .p{font:800 27px/1.2 "Manrope Variable",Manrope,sans-serif;color:var(--ink);margin:8px 0 2px}
+.opt ul{padding:0;margin:14px 0 20px;list-style:none;font-size:15px;line-height:1.5}.opt li{padding:5px 0 5px 25px;position:relative}
+.opt li::before{content:"\f00c";font:900 13px/1 "Font Awesome 6 Free";color:var(--blue);position:absolute;left:0;top:10px}
+.opt .btn{margin-top:auto}
+.steps{margin:22px 0 0;padding-left:22px}.steps li{padding:5px 0}.steps b,.faq b{color:var(--ink)}
+.faq{margin-top:20px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:600;color:var(--blue-d);font-size:16.5px}.faq p{margin-top:8px;max-width:75ch}
+
+/* AVAILABILITY PAGE */
+.ban{background:linear-gradient(100deg,#1e293b,#475569);color:#cbd5e1;padding:58px 0}.ban h2{color:#fff;font-size:clamp(30px,4vw,42px)}.ban a{color:#fff;text-decoration:none}
+.head{text-align:center}.head .sub{margin-inline:auto}
+.from{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:18px;font-weight:600;color:var(--ink)}.from .in{width:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.stat{border-radius:14px;padding:22px;display:flex;align-items:center;gap:18px;background:var(--tint)}.stat:nth-child(2){background:#f0fdf4}.stat:nth-child(3){background:#f5f3ff}
+.stat i{background:#fff;width:54px;height:54px;border-radius:11px;display:grid;place-items:center;font-size:23px;color:#334155;flex:none}
+.stat b{display:block;font:800 29px/1.15 "Manrope Variable",Manrope,sans-serif;color:var(--ink)}.stat span{font-size:14.5px;line-height:1.4;display:block}
+.note{text-align:center;margin-top:20px;font-size:15px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center}
+.note .btn{border-radius:99px}
+.tools{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:26px 0 18px}.tools .in{width:auto;min-width:240px}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th{background:var(--blue);color:#fff;text-align:left;padding:14px 16px;font-size:14px;line-height:1.35}
+td{padding:14px 16px;border-top:1px solid #eef0f3;line-height:1.45;vertical-align:middle}
+tr.live td{background:#f3fbf7}.dst{display:flex;gap:12px;align-items:center;font-weight:600;color:var(--ink)}
+td b{color:var(--ink)}td small{display:block;color:var(--mute);font-size:13.5px}
+.st{font-weight:600}.st i{margin-right:7px}.st.live{color:var(--green)}.st.res{color:#475569}.st.empty,.st.pause{color:var(--amber)}
+td .acts{margin:0;flex-wrap:nowrap}td .btn{font-size:14px;padding:8px 13px;white-space:nowrap}
+.none{text-align:center;padding:26px}
+footer{background:var(--navy);color:#cbd5e1;padding:32px 0;font-size:14.5px;text-align:center}
+
+.fab{position:fixed;left:18px;bottom:22px;width:54px;height:54px;border-radius:50%;background:#16a34a;color:#fff;border:0;font-size:27px;z-index:15;box-shadow:0 6px 18px #0003}
+body.lock{overflow:hidden}body.lock .fab{display:none} /* chat widgets must hide while the popup is open */
+
+/* POPUP */
+dialog{border:0;padding:0;border-radius:18px;width:min(900px,100% - 32px);max-height:calc(100dvh - 32px);color:var(--text);box-shadow:0 30px 80px #0006;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0f172a99;backdrop-filter:blur(3px)}
+dialog.small{width:min(500px,100% - 32px)}
+.dh{display:flex;gap:14px;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:20px}.dh p{font-size:14.5px;line-height:1.4;margin-top:2px}.dh .flag{width:44px;height:32px;border-radius:6px}
+.x{margin-left:auto;border:0;background:#f1f5f9;border-radius:50%;width:40px;height:40px;flex:none}.x:hover{background:#e2e8f0}
+.db{overflow:auto;flex:1}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols>div{padding:22px 28px 26px}.cols>div:first-child{background:var(--soft);border-right:1px solid var(--line)}
+.ct{font:700 16.5px/1.3 "Manrope Variable",Manrope,sans-serif;color:var(--ink);margin-bottom:14px}
+.lb{display:block;font-weight:600;font-size:14px;line-height:1.3;color:#334155;margin:0 0 7px}
+.gap{margin-top:18px}
+.cov{display:grid;gap:8px}
+.cov button{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;text-align:left;border:1.5px solid #d7dee8;border-radius:10px;background:#fff;padding:11px 14px;line-height:1.35;font-size:13.5px;color:var(--mute)}
+.cov b{color:var(--ink);font-size:15px;display:flex;align-items:center;gap:8px}.cov em{font-style:normal;font-weight:700;color:var(--ink);font-size:14.5px}
+.cov u{text-decoration:none;font-weight:600;font-size:12px;line-height:1;background:#dbeafe;color:var(--blue-d);border-radius:99px;padding:4px 8px}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid #94a3b8;background:#fff}
+.dur{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dur button{border:1.5px solid #d7dee8;border-radius:10px;background:#fff;padding:11px 4px;text-align:center;font-size:13.5px;line-height:1.3;color:var(--mute)}
+.dur b{display:block;font:800 19px/1.25 "Manrope Variable",Manrope,sans-serif;color:var(--ink)}
+.cov button:hover,.dur button:hover{border-color:#93b4f5}
+.cov [aria-pressed=true],.dur [aria-pressed=true]{border-color:var(--blue);background:var(--tint);box-shadow:inset 0 0 0 1px var(--blue);color:#334155}
+[aria-pressed=true] .dot{border:6px solid var(--blue)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #cbd5e1;border-radius:9px;padding:3px;background:#f1f5f9;min-height:46px}
+.seg button{border:0;border-radius:7px;background:none;font-weight:600;font-size:14.5px;color:#475569}.seg [aria-pressed=true]{background:var(--blue);color:#fff}
+.fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}.fs>.w{grid-column:1/-1}
+.fs .in{font-size:16px;height:46px;min-width:0}.in[aria-invalid=true]{border-color:#dc2626}
+.er{color:#b91c1c;font-size:13.5px;line-height:1.35;margin-top:5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags button{border:0;background:#dbeafe;color:#1e40af;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600;line-height:1.3}
+.all{background:var(--tint);color:#1e3a8a;border-radius:9px;padding:11px 14px;font-size:14.5px;line-height:1.45}
+.df{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 28px;border-top:1px solid var(--line);background:#fff}
+.df b{display:block;color:var(--ink);font-size:15.5px;line-height:1.35}.df p{font-size:13.5px;line-height:1.45}.df .btn{min-height:50px;min-width:250px;font-size:16px;flex:none}
+.small .df{justify-content:center}.small .db{padding:14px 28px 24px}
+@media(max-width:760px){dialog,dialog.small{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}.cols{grid-template-columns:1fr}.cols>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
+ .dh,.cols>div,.df{padding-left:18px;padding-right:18px}.df{flex-direction:column;align-items:stretch;gap:10px;text-align:center;padding-top:12px;padding-bottom:14px}.df .btn{width:100%}.dh{padding-top:12px;padding-bottom:12px}.dh h2{font-size:18px}.dh p span{display:none}.dh .flag{width:38px;height:28px}}
+#dI{display:flex}
+@media(max-width:400px){.fs{gap:14px 10px}}
+.ok{text-align:center;padding:16px 0}.ok>i{font-size:46px;color:#059669}.ok h3{font-size:21px;margin:14px 0 8px}.ok .btn{margin-top:18px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:10px;font-size:14.5px;z-index:50;width:max-content;max-width:90vw}
+
+@media(max-width:960px){.hero .wrap,.sample{grid-template-columns:1fr;gap:26px}.strip>div,.opts{grid-template-columns:1fr}.grid.c3{grid-template-columns:1fr 1fr}
+ table,tbody,tr,td{display:block}thead{display:none}table{border:0;border-radius:0;overflow:visible}
+ tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:14px 16px}tr.live{background:#f3fbf7}
+ td{border:0;padding:3px 0}td .acts{margin-top:9px}td .acts .btn{flex:1}}
+@media(max-width:620px){.sec{padding:46px 0}.grid,.grid.c3,.stats{grid-template-columns:1fr}.hero{padding-top:34px}.stat{padding:15px 18px}.tools .in{width:100%}.sample{padding:18px}
+ td .acts{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ============ CARD DESIGN + ANIMATION (design only, no content) ============ */
+.card{border:1px solid #e3e9f2;border-radius:18px;box-shadow:0 2px 6px #0f172a0a,0 12px 28px #1e3a8a0f;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.card:hover,.card:focus-within{transform:translateY(-6px);border-color:#a9c3f8;box-shadow:0 4px 10px #0f172a0a,0 26px 48px #1e3a8a26}
+.pic{height:210px;display:grid;place-items:center;background:linear-gradient(180deg,#d9e8ff,#f4f8ff);overflow:hidden}.c3 .pic{height:138px}
+.pic::after{display:none}
+.glow{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) saturate(1.15);opacity:.42;transition:opacity .4s,transform .6s}
+.card:hover .glow{opacity:.62;transform:scale(1.08)}
+.wave{position:relative;--w:168px;display:flex;width:var(--w);height:calc(var(--w)*.75);transition:transform .4s cubic-bezier(.2,.8,.2,1)}.c3 .wave{--w:112px}
+.wave::before{content:"";position:absolute;left:8%;right:8%;bottom:-16px;height:16px;border-radius:50%;background:#0f172a40;filter:blur(8px)}
+.wave i{position:relative;flex:none;width:calc(var(--w)/28 + .8px);margin-right:-.8px;background-size:var(--w) calc(var(--w)*.75);background-position:calc(var(--i)*var(--w)/-28) 0;background-repeat:no-repeat;transform:translateY(calc(var(--y)*4px))}
+.wave i::after{content:"";position:absolute;inset:0 .8px 0 0;background:#0f172a;opacity:calc(.08 + var(--y)*.08)}
+.wave i:last-of-type{width:calc(var(--w)/28)}.wave i:last-of-type::after{right:0}
+.wave i:first-of-type,.wave i:first-of-type::after{border-radius:4px 0 0 4px}.wave i:last-of-type,.wave i:last-of-type::after{border-radius:0 4px 4px 0}
+@keyframes wave{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+@keyframes shade{0%,100%{opacity:0}50%{opacity:.16}}
+#liveCards .seen .wave i,.card:hover .wave i,.card:focus-within .wave i{animation:wave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.075s)}
+#liveCards .seen .wave i::after,.card:hover .wave i::after,.card:focus-within .wave i::after{animation:shade 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.075s)}
+.badge{right:14px;top:14px;padding:7px 13px;line-height:1.2}
+.badge.g{display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px #04785740}
+.badge.g::before{content:"";width:8px;height:8px;border-radius:50%;background:#a7f3d0;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #a7f3d0b3}70%,100%{box-shadow:0 0 0 8px #a7f3d000}}
+.body{padding:20px 22px 22px;gap:0}.c3 .body{padding:16px 18px 18px;gap:0}
+.body h3{font-size:23px;font-weight:800}.c3 .body h3{font-size:18.5px}
+.body p{margin-top:5px;line-height:1.5}.body p i{color:var(--blue);margin-right:4px}
+.body .acts{padding-top:18px}.c3 .body .acts{padding-top:14px}.body .acts .btn{flex:1;min-height:48px;border-radius:11px}.c3 .body .acts .btn{min-height:44px}
+.btn{transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .15s}.btn:active{transform:scale(.98)}
+.pri:hover{box-shadow:0 8px 20px #2563eb47}
+.c3 .card:hover .out,.c3 .out:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff}.c3 .card:hover .out .fa-bell{color:#fde68a}
+.fa-bell{transform-origin:50% 10%}.card:hover .btn .fa-bell,.btn:hover .fa-bell,.seen .mail .fa-bell,.mail.seen .fa-bell{animation:ring .9s ease-in-out}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-16deg)}45%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+
+/* 3 steps, joined by a line that draws itself */
+.strip>div{padding:28px 30px;border:1px solid #e3e9f2;border-radius:18px;gap:30px}
+.strip section{position:relative;flex-direction:column;gap:14px}
+.strip .ic{width:52px;height:52px;border-radius:50%;font-size:20px;background:var(--blue);color:#fff;box-shadow:0 0 0 6px var(--tint);position:relative;z-index:1}
+.strip section:not(:last-child)::after{content:"";position:absolute;left:66px;right:-22px;top:25px;height:2px;background:#bfd3fb;transform-origin:0 50%;transition:transform .8s .35s ease-out}
+.strip section:nth-child(2)::after{transition-delay:.9s}
+.an .strip .rv:not(.seen)::after{transform:scaleX(0)}
+.strip h3{font-size:17px}.strip p{font-size:15px}
+
+/* sample notification */
+.sample{border-radius:18px;padding:32px;gap:40px;border-color:#e3e9f2;box-shadow:0 12px 28px #1e3a8a0f;background:linear-gradient(120deg,#fff 45%,#eaf2ff)}
+.sample>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}.sample>div:first-child>h3,.sample>div:first-child>p:first-of-type,.sample>div:first-child>p:last-child{grid-column:1/-1}
+.sample h3{font-size:21px}.sample>div:first-child p{margin:0;font-size:15px;line-height:1.55}.sample>div:first-child p strong{display:block;color:var(--ink)}
+.mail{background:#fff;border-radius:16px;padding:22px 24px;border-color:#dbe5f5;box-shadow:0 20px 44px #1e3a8a24;font-size:15px}
+.mail .t{align-items:center}.mail .t i{color:#d97706;margin-right:4px}.mail strong{font-size:18px;line-height:1.35;margin:12px 0 8px}
+.mail dl{gap:0;grid-template-columns:minmax(110px,auto) 1fr}.mail dt,.mail dd{padding:9px 0;border-top:1px solid #edf1f7;line-height:1.4}.mail dd{text-align:right}
+.mail p{font-size:13.5px;line-height:1.45;padding-top:10px;border-top:1px solid #edf1f7;margin-top:0!important}
+
+/* plans: rows line up across both cards */
+.opts{gap:24px;grid-template-rows:repeat(5,auto) 1fr auto}
+.opt{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;align-content:start;border:1px solid #dbe5f5;border-radius:18px;padding:30px;box-shadow:0 12px 28px #1e3a8a0f;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.opt:hover{transform:translateY(-6px);box-shadow:0 26px 48px #1e3a8a26}
+.opt h3{font-size:19px}.opt .p{font-size:36px;letter-spacing:-.02em;margin:10px 0 6px}.opt ul{margin:20px 0;padding-top:14px;border-top:1px solid var(--line)}.opt li{padding:7px 0 7px 30px}.opt li::before{top:12px;font-size:14px}
+.opt .btn{grid-row:7;min-height:50px;margin-top:22px;border-radius:11px;font-size:16px}
+.opt:first-child{background:linear-gradient(145deg,#0b2a5b,#1d4ed8);border-color:#1d4ed8;color:#dbe7ff}.opt:first-child h3,.opt:first-child .p{color:#fff}.opt:first-child ul{border-color:#ffffff33}.opt:first-child li::before{color:#93c5fd}.opt:first-child .btn{background:#fff;color:var(--blue-d)}
+.an .opt.rv li{opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s}.an .opt.seen li{opacity:1;transform:none}
+.opt li:nth-child(1){transition-delay:.25s!important}.opt li:nth-child(2){transition-delay:.35s!important}.opt li:nth-child(3){transition-delay:.45s!important}.opt li:nth-child(4){transition-delay:.55s!important}
+
+/* availability page */
+.stat{border-radius:18px;padding:24px;transition:transform .3s,box-shadow .3s}.stat:hover{transform:translateY(-4px);box-shadow:0 16px 32px #1e3a8a1a}
+.stat i{border-radius:50%;width:58px;height:58px;color:var(--blue)}.stat:nth-child(2) i{color:#047857}.stat:nth-child(3) i{color:#7c3aed}.stat b{font-variant-numeric:tabular-nums}
+tbody tr td{transition:background .2s}tbody tr:hover td{background:#eff6ff}td .flag{transition:transform .25s}tr:hover .flag{transform:scale(1.14)}td .acts .btn{min-width:150px}
+.finder{border:1px solid #e3e9f2;border-radius:18px}
+
+/* reveal on scroll */
+.an .rv{opacity:0;translate:0 26px;transition:opacity .6s ease-out,translate .6s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;transition-delay:var(--d,0s),var(--d,0s),0s,0s,0s}
+.an .rv.seen{opacity:1;translate:0 0}
+@media(max-width:960px){.opts{grid-template-rows:none}.opt{display:flex;grid-row:auto}.opt .btn{margin-top:auto}.opt p+.btn{margin-top:20px}
+ .strip section{flex-direction:row;gap:18px}.strip section:not(:last-child)::after{left:25px;right:auto;top:52px;bottom:-30px;width:2px;height:auto;transform-origin:50% 0}.an .strip .rv:not(.seen)::after{transform:scaleY(0)}
+ tbody tr:hover td{background:none}td .acts .btn{min-width:0}}
+@media(max-width:620px){.grid.c3{grid-template-columns:1fr 1fr;gap:14px}.c3 .pic{height:112px}.c3 .wave{--w:80px}.c3 .body{padding:13px 13px 14px}.c3 .body h3{font-size:16.5px}.c3 .body p{font-size:13.5px}.c3 .body .acts .btn{padding:9px 6px}
+ .pic{height:196px}#liveCards .wave{--w:136px;margin-top:34px}.mail .t span:last-child{text-align:right}.sample{padding:22px 18px}.sample>div:first-child{grid-template-columns:1fr;gap:14px}.mail{padding:18px 16px}.opt{padding:24px 20px}.opt .p{font-size:31px}.strip>div{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card:hover,.opt:hover,.stat:hover{transform:none}}
+@media print{.an .rv,.an .rv li{opacity:1!important;translate:0 0!important}}
+/* ===== Layout pass: same grid, spacing, heading colour and chat position as the visa services pages ===== */
+:root{--head:#0b2a6b;--navy:#0b2a6b;--soft:#f3f6fc;--rule:#dce4f1;--sec:80px}
+.wrap{width:min(1200px,100% - 48px)}
+.sec{padding:var(--sec) 0}.sec h2{color:var(--head);font-size:clamp(26px,2.5vw,34px);font-weight:800;line-height:1.2;letter-spacing:-.02em}.sub{margin-top:10px;font-size:16.5px;max-width:74ch;text-wrap:pretty}
+.grid,.opts,.sample{margin-top:36px}
+.fab{left:auto;right:22px;bottom:22px;width:56px;height:56px}
+/* hero */
+.hero{padding:64px 0 124px}.hero .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:52px}h1{font-size:clamp(31px,3.7vw,48px);line-height:1.12;letter-spacing:-.03em}h1 span{display:block}.hero .lead{text-wrap:pretty;margin:20px 0 26px;line-height:1.65}
+.chips{gap:10px 18px}.chips span{background:none;box-shadow:none;padding:0;border-radius:0;font-size:13.5px}.chips i{margin-right:7px}
+.finder{padding:28px;box-shadow:0 18px 50px #091c4b29}.finder h2{font-size:21px;margin-bottom:16px}
+.strip{margin-top:-68px}.strip>div{padding:32px;gap:36px;border-color:var(--rule);border-radius:16px}.strip p{margin-top:5px}
+/* reported slots: flag beside the facts */
+#liveCards .card,.sample,.opt,.finder{border-radius:16px}.card,.sample{border-color:var(--rule)}
+@media(min-width:961px){#liveCards .card{flex-direction:row}#liveCards .pic{width:44%;flex:none;height:auto;min-height:216px}#liveCards .wave{--w:148px;margin-top:26px}#liveCards .badge{right:auto;left:14px}#liveCards .body{padding:26px;justify-content:center}#liveCards .acts{margin-top:0;padding-top:22px}}
+.body p b{white-space:nowrap}footer p{text-wrap:balance}
+/* countries: compact rows, so all 27 stay scannable */
+.grid.c3{gap:14px}.c3 .card{flex-direction:row;align-items:stretch;border-radius:12px;box-shadow:none}.c3 .card:hover,.c3 .card:focus-within{transform:translateY(-2px);box-shadow:0 10px 24px #1e3a8a1a}
+.c3 .pic{width:88px;height:auto;min-height:84px;flex:none}.c3 .wave{--w:112px;position:absolute;left:50%;top:50%;translate:-50% -50%;scale:.52}.c3 .glow{inset:-20px;filter:blur(18px) saturate(1.1)}
+.c3 .body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;align-content:center;padding:14px 14px 14px 16px}.c3 .body h3{font-size:16.5px;align-self:end}.c3 .body p{margin:0;font-size:13.5px;align-self:start}.c3 .body .acts{grid-column:2;grid-row:1/3;margin:0;padding:0}.c3 .body .acts .btn{padding:9px 13px;font-size:14px;white-space:nowrap;border-radius:9px}
+.center{margin-top:32px}
+/* sample + plans */
+.sample{padding:40px;gap:48px}.sample>div:first-child{gap:20px 28px}.mail{padding:26px 28px}.opt{padding:34px}
+.opt:first-child{background:var(--navy);border-color:var(--navy)}
+/* how to book: four numbered steps in a row */
+.steps{list-style:none;counter-reset:s;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.steps li{counter-increment:s;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:24px 22px;font-size:15px;line-height:1.6}.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font:800 16px/1 "Manrope Variable",Manrope,sans-serif;margin-bottom:18px}.steps b{display:block;font:700 17px/1.35 "Manrope Variable",Manrope,sans-serif;margin-bottom:8px}
+.prep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:12px 48px;margin-top:40px;padding-top:36px;border-top:1px solid #d3ddee}.prep h3{font-size:21px;color:var(--head)}
+/* questions */
+.fqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:0 48px;align-items:start}.fqs .faq{margin-top:0}.faq{border-color:var(--rule)}.faq details{padding:0;border-color:var(--rule)}.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 2px;color:var(--ink);font:700 16.5px/1.4 "Manrope Variable",Manrope,sans-serif}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"\f078";font:900 13px/1 "Font Awesome 6 Free";color:var(--blue);flex:none;transition:transform .2s}.faq [open]>summary::after{transform:rotate(180deg)}.faq summary:hover{color:var(--blue)}.faq p{margin:0;padding:0 40px 20px 2px}
+/* availability page */
+.ban{background:linear-gradient(100deg,#07163c,#0b2a6b 60%,#1d4ed8);padding:52px 0}.ban h2{line-height:1.15}
+.head{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:end}.head h2,.head .sub{grid-column:1;margin:0}.from{margin:0;grid-column:2;grid-row:1/3}.from .in{min-width:220px}
+.stats{gap:16px;margin-top:32px}.note{justify-content:space-between;text-align:left;margin-top:20px}.note .btn{border-radius:9px}
+.tools{margin:40px 0 16px}.tools #q{flex:0 1 360px}
+table{border-color:var(--rule)}th{background:var(--navy);padding:15px 18px}@media(min-width:961px){td{padding:15px 18px}}
+@media(max-width:1100px){.grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr 1fr}:root{--sec:72px}}
+@media(max-width:960px){:root{--sec:64px}.hero{padding:48px 0 104px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.sample{grid-template-columns:minmax(0,1fr);padding:30px;gap:30px}.opts,.fqs,.prep{grid-template-columns:minmax(0,1fr)}.fqs .faq{margin-top:24px}.strip>div{gap:26px}}
+@media(min-width:621px) and (max-width:960px){.c3 .pic{width:70px}.c3 .wave{scale:.44}.c3 .body{padding-left:13px;column-gap:8px}.c3 .body p{white-space:nowrap}.c3 .body .acts .btn{padding-inline:11px}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.from{grid-column:1;grid-row:auto;justify-self:start;justify-content:flex-start;margin-top:10px}}
+@media(max-width:620px){:root{--sec:52px}.wrap{width:calc(100% - 32px)}.sec{padding:var(--sec) 0}.sub{font-size:16px}.grid,.opts,.sample,.steps{margin-top:24px}.hero{padding:32px 0 92px}.chips{flex-direction:column;gap:9px}.finder{padding:22px 18px}.finder .btn{font-size:14.5px;padding-inline:10px}.strip>div{padding:24px 20px}
+.grid.c3{grid-template-columns:minmax(0,1fr);gap:10px}.c3 .pic{width:84px;height:auto;min-height:78px}.c3 .wave{--w:112px}.c3 .body{padding:12px 12px 12px 14px}.c3 .body h3{font-size:16.5px}.c3 .body .acts .btn{padding:9px 13px}
+.sample{padding:24px 18px}.mail{padding:20px 16px}.opt{padding:26px 20px}
+.steps{grid-template-columns:minmax(0,1fr);gap:10px}.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 16px;padding:18px}.steps li::before{grid-row:1/3;margin:0}.steps b{margin-bottom:4px}
+.prep{margin-top:28px;padding-top:28px}.faq p{padding-right:10px}.ban{padding:36px 0}.fab{right:16px;bottom:16px;width:52px;height:52px}.from{flex-direction:column;align-items:stretch;width:100%}.tools #q{flex:1 1 100%}.note{flex-direction:column;align-items:flex-start}footer{padding-bottom:84px}}
+@media(min-width:621px) and (max-width:740px){.grid.c3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.stat{padding:16px 20px}}
+@media(max-width:360px){.c3 .pic{width:64px}.c3 .wave{scale:.42}.c3 .body{padding-inline:10px;column-gap:6px}.c3 .body h3{font-size:15.5px}.c3 .body p{font-size:12.5px;white-space:nowrap}.c3 .body .acts .btn{padding-inline:9px;gap:6px;font-size:13px}}
+@media(min-width:741px) and (max-width:960px){.stat{padding:18px;gap:14px}.stat i{width:46px;height:46px;font-size:19px}.stat b{font-size:24px;white-space:nowrap}}
+@media(max-width:360px){.c3 .body .acts .fa-bell{display:none}}
+/* ===== Filters: toolbar button, removable chips, popup ===== */
+.tools{align-items:center}.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}.fopen{color:var(--ink);min-height:46px}.fopen i{color:var(--blue)}
+.fcnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font-size:12.5px;line-height:1}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}.fchip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:5px 7px 5px 14px;border:0;border-radius:99px;background:#e6eeff;color:var(--blue-d);font-weight:600;font-size:14px;line-height:1.3}.fchip i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#cfdeff;font-size:11px}.fchip:hover i{background:var(--blue);color:#fff}
+.fclear{border:0;background:none;padding:8px 2px;color:var(--text);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}.fclear:hover{color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#fdlg{width:min(680px,100% - 32px)}#fdlg form{display:contents}#fdlg .dh h2{display:flex;align-items:center;gap:12px}#fdlg .dh h2 i{color:var(--blue);font-size:18px}#fdlg .x{border-radius:10px}#fdlg .db{padding:24px 28px 28px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}.fgrid .lb{color:var(--mute)}
+.fgrid .in{height:50px;padding-right:42px;font-size:16px;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E") no-repeat right 15px center}.fgrid .in:hover:not(:disabled){border-color:#93b4f5}.fgrid .in:disabled{color:#94a3b8;background-color:var(--soft);opacity:1;cursor:not-allowed}
+#fdlg .df{justify-content:flex-end;gap:12px}#fdlg .df .btn{min-width:0;min-height:48px;padding-inline:24px;font-size:15.5px}
+@media(max-width:760px){#fdlg .db{padding:20px 18px 22px}#fdlg .df{flex-direction:row;align-items:center}#fdlg .df .btn{width:auto}#fdlg .df .pri{flex:1;white-space:nowrap;padding-inline:14px}}
+@media(max-width:620px){.fbar{width:100%}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr);gap:14px}.fopen{width:100%}}
+.lmore p{margin:14px 0 20px}@media(min-width:961px){.lmore{position:sticky;top:96px}}@media(max-width:620px){.lmore .btn{width:100%}}
+</style>
+<link rel="canonical" href="https://www.schengenvisaitinerary.com/visa-appointments">
+<meta property="og:url" content="https://www.schengenvisaitinerary.com/visa-appointments">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Schengen Visa Itinerary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Schengen Visa Appointment Slots, Booking & Alerts", "url": "https://www.schengenvisaitinerary.com/visa-appointments", "provider": {"@type": "Organization", "name": "Schengen Visa Itinerary", "url": "https://www.schengenvisaitinerary.com/"}}</script>
+</head>
+<body>
+
+<!-- PREVIEW BAR: delete before going live -->
+<div class="pv"><span>Preview</span>
+ <button data-page="home">Landing page</button><button data-page="list">Availability page</button>
+ <label><input type="checkbox" id="mk"> Highlight what changed</label></div>
+
+<header><div class="wrap"><button class="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button><img src="data:image/png;base64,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" alt="Schengen Visa Itinerary"><button class="pt" aria-label="Language: Portuguese">PT</button></div></header>
+
+<!-- ================= LANDING PAGE ================= -->
+<aside class="wrap" data-nosnippet style="padding-block:12px"><strong>Preview only.</strong> Slot counts and dates are a saved snapshot. Some center names and plan prices are examples.</aside>
+<main id="home">
+<div class="hero"><div class="wrap">
+ <div>
+  <h1>Schengen Visa Appointment <span>Booking &amp; Alerts</span></h1>
+  <p class="lead" data-chg="Text updated">Choose where you live and where you plan to travel to check reported appointment dates. Request booking assistance or sign up for slot alerts. An alert does not reserve an appointment.</p>
+  <div class="chips"><span><i class="fa-solid fa-clock"></i>Reported Visa Appointment Slots</span><span><i class="fa-solid fa-bell"></i>Visa Appointment Alerts</span><span><i class="fa-solid fa-calendar-check"></i>Visa Appointment Booking</span></div>
+ </div>
+ <form class="finder" id="finder">
+  <h2>Check Visa Appointment Availability</h2>
+  <label class="f" for="res1">Applying From</label><select class="in resid" id="res1"></select>
+  <label class="f" for="dest">Schengen Destination</label><select class="in" id="dest"></select>
+  <div data-chg="Answers: is there a slot for me?" style="margin-top:14px"><div class="hint" id="hint" aria-live="polite"></div></div>
+  <button class="btn pri" id="go"></button>
+ </form>
+</div></div>
+<div class="wrap strip"><div>
+ <section><span class="ic"><i class="fa-solid fa-calendar-check"></i></span><div><h3>1. Choose Your Destination</h3><p>Select your country of residence and Schengen destination.</p></div></section>
+ <section><span class="ic"><i class="fa-solid fa-bell"></i></span><div><h3>2. Book or Get Notified</h3><p>Request booking assistance or choose a visa appointment alert subscription.</p></div></section>
+ <section><span class="ic"><i class="fa-solid fa-headset"></i></span><div><h3>3. Get Appointment Support</h3><p>Receive appointment updates or booking confirmation once your appointment is secured.</p></div></section>
+</div></div>
+
+<section class="sec" id="live"><div class="wrap">
+ <h2 id="liveH"></h2><p class="sub" id="liveP"></p>
+ <div class="grid" id="liveCards" data-chg="Now: Book Appointment"></div>
+ <div class="sample" data-chg="New: example of the product">
+  <div><h3>What You Receive with Visa Appointment Alerts</h3><p>Stay informed about Schengen visa appointment availability without repeatedly checking appointment portals. Receive updates based on your destination, application center and monitoring plan.</p><p><strong>Appointment availability:</strong> updates on newly reported slots and dates.</p><p><strong>Application center coverage:</strong> checks for your selected eligible centers.</p><p><strong>Personalized notifications:</strong> email, SMS or both.</p><p><strong>Booking assistance:</strong> request our separate appointment booking service when suitable dates are reported.</p><p>If no slots are found, receive updates according to your selected monitoring plan.</p></div>
+  <div class="mail"><div class="t"><span><i class="fa-solid fa-bell"></i> Visa Appointment Alert</span><span>Sample notification</span></div><strong>Appointment slot reported — Germany</strong>
+   <dl><dt>Applying from</dt><dd>United States</dd><dt>Application center</dt><dd>New York</dd><dt>Appointment date</dt><dd>12 January 2027</dd><dt>Visa purpose</dt><dd>Tourism</dd><dt>Next step</dt><dd>Request booking assistance</dd></dl><p>Illustrative example only. Reported dates may change before confirmation.</p></div>
+ </div>
+</div></section>
+
+<section class="sec alt" id="reserve"><div class="wrap">
+ <h2>Schengen Visa Appointment Alerts by Country</h2>
+ <p class="sub">Can’t find a visa appointment for France, Italy, Spain, Switzerland or another Schengen destination? Select Notify Me to choose a paid appointment alert plan and receive updates for your preferred visa application centers.</p>
+ <div class="grid c3" id="resCards" data-chg="Was greyed out, now usable"></div>
+ <div class="center"><button class="btn out" id="more"></button></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <h2>Schengen Visa Appointment Booking &amp; Alert Plans</h2>
+ <div class="opts" data-chg="New section">
+  <div class="opt"><h3>Schengen Visa Appointment Booking</h3><div class="p">Starting from USD&nbsp;100</div><p>Professional booking service fee where appointment slots are reported. The final price depends on the country.</p><ul><li>Check reported slots and earliest dates</li><li>Complete the appointment booking form</li><li>Pay the service fee to proceed</li></ul><button class="btn pri" data-scroll="live">Check Appointment Slots</button></div>
+  <div class="opt"><h3>Schengen Visa Appointment Alerts</h3><div class="p">Starting from USD&nbsp;5</div><p>Subscribe for appointment availability updates based on your preferred destination, application center and monitoring duration.</p><ul><li>Flexible appointment monitoring plans</li><li>Single or multiple visa application centers</li><li>Monitoring options from 24 hours to 90 days</li><li>Appointment alerts via email, SMS or both</li></ul><p>Subscription fees vary by coverage and duration. Alerts do not guarantee a booking.</p><button class="btn out" data-scroll="reserve">Subscribe for Alerts</button></div>
+ </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+ <h2>How to Book a Schengen Visa Appointment</h2>
+ <p class="sub">Find the right appointment option for your trip with our Schengen visa appointment booking assistance and availability alerts.</p>
+ <ol class="steps"><li><b>Select your Schengen destination.</b> Choose your country of residence and the Schengen country responsible for your visa application.</li><li><b>Check visa appointment availability.</b> Explore reported appointment slots, dates, consulates and visa application centers for your destination.</li><li><b>Book an appointment or subscribe for alerts.</b> Where slots are reported, complete the booking form and pay the professional booking service fee, which starts at USD 100 and depends on the country. Otherwise, choose an appointment alert subscription starting from USD 5.</li><li><b>Receive appointment updates and confirmation.</b> Our team will keep you informed about your booking request or appointment availability. You will receive booking confirmation once an appointment is secured.</li></ol>
+ <div class="prep"><h3>Prepare for Your Schengen Visa Appointment</h3>
+ <p>Before your embassy, consulate or visa application center appointment, review the <a href="https://www.schengenvisaitinerary.com/service/visa-service#documents">Schengen visa document checklist</a> and prepare your supporting documents. Explore our <a href="https://www.schengenvisaitinerary.com/service/flight-itinerary">flight itinerary for visa applications</a>, <a href="https://www.schengenvisaitinerary.com/service/hotel-booking">hotel reservation for Schengen visa</a>, <a href="https://www.schengenvisaitinerary.com/service/travel-insurance">Schengen travel medical insurance</a> and <a href="https://www.schengenvisaitinerary.com/service/visa-service">Schengen visa application assistance</a>.</p></div>
+</div></section>
+
+<section class="sec"><div class="wrap fqs"><div class="lmore"><h2>Schengen Visa Appointment FAQs</h2><p>Learn where to apply, how early to book, what to bring and what to do when no slots are available.</p><a class="btn out" href="https://www.schengenvisaitinerary.com/service/visa-appointment">Learn more about visa appointments <i class="fa-solid fa-arrow-right"></i></a></div>
+ <div class="faq" data-chg="First 3 are new">
+ <details><summary>Where can I check Schengen visa appointment slots near me?</summary><p>Select your country of residence (USA, UK, India, UAE or Canada) and your destination. Check which center serves your address using the <a href="https://www.schengenvisaitinerary.com/service/visa-appointment#where">guide to official booking providers</a>. Coverage varies by route.</p></details>
+ <details><summary>What if no Schengen visa appointments are available?</summary><p>Check the official portal for your visa category and location. A missing date here can also mean we have no report for your route. See <a href="https://www.schengenvisaitinerary.com/service/visa-appointment#no-slots">how to look for new slots</a> before changing your travel plans.</p></details>
+ <details open><summary>How do I check Schengen visa appointment availability?</summary><p>Select your country of residence and destination to see reported visa appointment slots and the earliest reported date. If no dates are displayed, select Notify Me to explore appointment alert subscriptions starting from USD 5. Reported slots can change before booking.</p></details>
+ <details><summary>How much does Schengen visa appointment booking cost?</summary><p>Our professional Schengen visa appointment booking service starts at USD 100, and the final price depends on the country. Appointment alert subscriptions start from USD 5 and are priced separately according to the selected coverage and monitoring duration. Review the applicable fees and terms before paying.</p></details>
+ <details><summary>How do Schengen visa appointment alert subscriptions work?</summary><p>Choose your destination, eligible application centers, monitoring duration and notification method. Plans cover 24 hours, 7 days, 30 days or 90 days, depending on your selection. Receive updates by email, SMS or both according to your chosen plan.</p></details>
+ <details><summary>What is the difference between appointment alerts and appointment booking assistance?</summary><p>Appointment alerts help you stay informed about reported visa appointment availability. Our separate booking assistance service, starting at USD 100, helps you request an appointment when suitable slots are reported. Neither an alert nor a booking request guarantees an appointment or visa approval.</p></details>
+ <details><summary>Which visa appointment centers can I select?</summary><p>Choose an eligible application center, up to five centers or all supported centers for your selected destination, depending on your plan. The relevant consulate and application center depend on your country of residence and applicable jurisdiction.</p></details>
+ <details><summary>Does payment guarantee a Schengen visa appointment?</summary><p>No. Submitting the form and paying the professional booking fee starts your appointment request. Appointment slots are subject to availability and are confirmed only when the relevant consulate or visa application center accepts the booking.</p></details>
+ <details><summary>Can I apply through another Schengen country if appointments are unavailable?</summary><p>You must apply through the country responsible for your application based on your travel itinerary. Appointment availability alone does not determine where you may apply.</p></details>
+ </div></div></section>
+</main>
+
+<!-- ================= AVAILABILITY PAGE ================= -->
+<main id="list" hidden>
+<div class="ban"><div class="wrap"><h2>Schengen Visa Appointments</h2><p style="margin-top:8px"><a href="#home">Home</a> &gt; Visa Appointments</p></div></div>
+<section class="sec"><div class="wrap">
+ <div class="head"><h2 id="listH"></h2><p class="sub" id="listP"></p>
+  <label class="from">Applying from <select class="in resid"></select></label></div>
+ <div class="stats" id="stats" data-chg="No more 2/29 or 0/29"></div>
+ <div class="note" id="note"></div>
+ <div class="tools"><input class="in" id="q" type="search" placeholder="Search destination" aria-label="Search Schengen destination">
+  <div class="fbar" data-chg="New: appointment filters"><button class="btn out fopen" type="button" id="fopen" aria-haspopup="dialog"><i class="fa-solid fa-sliders"></i>Filter Appointments<span class="fcnt" id="fcnt" hidden></span></button><div class="fchips" id="fchips"></div><button class="fclear" type="button" id="fclear" hidden>Clear Filters</button></div>
+  <span class="sr" id="fmsg" role="status"></span></div>
+ <div data-chg="Status and buttons updated"><table><thead><tr><th>Destination</th><th>Reported Slots</th><th>Status</th><th>Consulates &amp; Visa Centers</th><th>Your Options</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>Schengen Visa Itinerary provides independent visa appointment booking assistance and travel document services.</p><p style="margin-top:8px">Visa appointment availability may change before confirmation. We are an independent assistance service; appointments are confirmed by the relevant consulate or official visa application center.</p></div></footer>
+<button class="fab" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+<div id="toast" role="status" hidden></div>
+
+<!-- ================= FILTER POPUP (availability page) ================= -->
+<dialog id="fdlg" aria-labelledby="fT"><form id="fform">
+ <div class="dh"><h2 id="fT"><i class="fa-solid fa-sliders" aria-hidden="true"></i>Filters</h2><button class="x" type="button" id="fclose" aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button></div>
+ <div class="db"><div class="fgrid">
+  <div><label class="lb" for="f-res">Current Residence</label><select class="in" id="f-res"></select></div>
+  <div><label class="lb" for="f-dest">Destination</label><select class="in" id="f-dest"></select></div>
+  <div><label class="lb" for="f-loc">VAC / Embassy Location</label><select class="in" id="f-loc"></select></div>
+  <div><label class="lb" for="f-avail">Appointment Availability</label><select class="in" id="f-avail"></select></div>
+  <div><label class="lb" for="f-month">Appointment Month</label><select class="in" id="f-month"></select></div>
+  <div><label class="lb" for="f-days">Earliest Appointment</label><select class="in" id="f-days"></select></div>
+ </div></div>
+ <div class="df"><button class="btn out" type="button" id="freset">Reset</button><button class="btn pri" type="submit">Apply Filters</button></div>
+</form></dialog>
+
+<!-- ================= SUBSCRIBE POPUP (countries without reported dates) ================= -->
+<dialog id="dlg" aria-labelledby="dT">
+ <div class="dh"><span id="dI"></span><div><h2 id="dT"></h2><p id="dC"></p></div><button class="x" id="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+ <div class="db" id="dB"></div><div class="df" id="dF"></div>
+</dialog>
+
+<script>
+/* ============ DATA – replace with your scraper/API output ============
+   To launch a new country: add it to LIVE under the residence. Every card,
+   table row, button and popup switches from "checked by our team" to "dates shown online" by itself. */
+const LIVE = {
+  US: {
+    DE: {slots:166, earliest:'29 December 2026', state:'live'},
+    GR: {slots:994, earliest:'29 December 2026', state:'live'},
+  } // state: 'live' = dates found, 'empty' = checked, no dates, 'pause' = check interrupted
+  // optional: months:['2026-12','2027-01'] = every month with reported dates. Without it, the month filter uses the earliest date.
+};
+const CHECKED = '27 Dec 2026, 8:54 PM ET'; // show in the applicant's time zone
+const RES = {US:'the United States', IN:'India', GB:'the United Kingdom', AE:'the United Arab Emirates', CA:'Canada'};
+// code: [name, consulates, regions] from the current US page
+const C = {DE:['Germany',8,115],GR:['Greece',8,35],AT:['Austria',7,133],BE:['Belgium',4],BG:['Bulgaria',4,51],HR:['Croatia',4,53],CZ:['Czech Republic',4,52],DK:['Denmark',8,408],EE:['Estonia',7,357],FI:['Finland',6,52],FR:['France',8,49],HU:['Hungary',4,50],IS:['Iceland',5,255],IT:['Italy',2,9],LV:['Latvia',7,357],LI:['Liechtenstein',4,57],LT:['Lithuania',1,51],LU:['Luxembourg',4,51],MT:['Malta',3,153],NL:['Netherlands',7,363],NO:['Norway',3,105],PL:['Poland',5,50],PT:['Portugal',6,44],RO:['Romania',5,53],SK:['Slovakia',9,48],SI:['Slovenia',6,210],ES:['Spain',8,61],SE:['Sweden',5,255],CH:['Switzerland',5,57]};
+const POPULAR = ['FR','IT','ES','CH','NL','AT'];
+const DUR = ['24 Hours','7 Days','30 Days','90 Days'];
+/* Row 1 is your current 1-center price. In rows 2 and 3 only the 24-hour price
+   (8 and 12) comes from your popup; the longer durations are PLACEHOLDERS. */
+const PRICE = {one:[5,10,20,45], five:[8,16,32,72], all:[12,24,48,108]};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const flag = c => `https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${c.toLowerCase()}.svg`;
+const art = c => `<span class="glow" style="background-image:url(${flag(c)})"></span><span class="wave" aria-hidden="true">${Array.from({length:28},(_,i)=>`<i style="--i:${i};--y:${(-Math.cos(2*Math.PI*i*.075/2.6)).toFixed(3)};background-image:url(${flag(c)})"></i>`).join('')}</span>`; // waving flag
+const img = c => `<img class="flag" src="${flag(c)}" alt="">`;
+let R = 'US', all = false, S = {};
+const live = c => (LIVE[R]||{})[c];
+
+/* ============ RENDER ============ */
+function liveCard(c, d){return `<article class="card"><div class="pic">${art(c)}<span class="badge g">${d.state==='live'?d.slots+' Slots Reported':d.state==='empty'?'No Dates Right Now':'Update Pending'}</span></div>
+ <div class="body"><h3>${C[c][0]}</h3><p>${d.state==='live'?`Earliest reported appointment: <b>${d.earliest}</b>`:d.state==='empty'?'No appointment slots found at the last check.':'Appointment availability update pending.'}</p><div class="acts">${live(c)&&d.state==='live'?`<button class="btn pri" data-book="${c}"><i class="fa-solid fa-calendar-check"></i>Book Appointment</button>`:`<button class="btn pri" data-open="${c}"><i class="fa-solid fa-bell"></i>${live(c)?'Notify Me':'Notify Me from '+RES[R].replace('the ','')}</button>`}</div></div></article>`}
+function resCard(c){return `<article class="card"><div class="pic">${art(c)}</div>
+ <div class="body"><h3>${C[c][0]}</h3><p><i class="fa-solid fa-headset"></i> Team-Assisted</p><div class="acts"><button class="btn out" data-open="${c}"><i class="fa-solid fa-bell"></i>Notify Me</button></div></div></article>`}
+function row(c){const d=live(c),[n,k,r]=C[c],s=d?d.state:'res';
+ const st={live:['circle-check','Slots Reported'],empty:['clock','No Dates Right Now'],pause:['rotate','Update Pending'],res:['headset','Team-Assisted']}[s];
+ return `<tr class="${s==='live'?'live':''}"><td><span class="dst">${img(c)}${n}</span></td>
+ <td>${s==='live'?`<b>${d.slots} slots</b><small>Earliest: ${d.earliest}</small>`:s==='empty'?'0 slots at last check':'On request'}</td>
+ <td><span class="st ${s}"><i class="fa-solid fa-${st[0]}"></i>${st[1]}</span></td>
+ <td>${R==='US'?`${k} consulate${k>1?'s':''}${r?` · ${r} regions`:''}`:'<small>Depends on your country of residence</small>'}</td>
+ <td><div class="acts">${s==='live'?`<button class="btn pri" data-book="${c}">Book Appointment</button>`:`<button class="btn out" data-open="${c}"><i class="fa-solid fa-bell"></i>Notify Me</button>`}</div></td></tr>`}
+function rows(){const q=$('#q').value.trim().toLowerCase();
+ const l=Object.keys(C).filter(c=>C[c][0].toLowerCase().includes(q)&&match(R,F,c)).sort((a,b)=>!!live(b)-!!live(a));
+ $('#rows').innerHTML=l.map(row).join('')||'<tr><td colspan="5" class="none">No country matches. Clear the search or filters.</td></tr>';
+ $('#fmsg').textContent=`${l.length} of ${Object.keys(C).length} destinations shown`}
+function render(){
+ const L=Object.keys(LIVE[R]||{}),n=L.length,where=RES[R],U=LIVE.US;
+ $$('.resid').forEach(e=>e.value=R);F=valid(R,F);chips();
+ $('#liveH').textContent=n?`Schengen Visa Appointment Slots from ${where}`:'Reported Schengen Visa Appointments: United States Examples';
+ $('#liveP').textContent=n?'Explore recently reported Schengen visa appointment dates for your country of residence. For other destinations, explore appointment alert subscriptions.':`These appointment examples are for US residents only. Select Notify Me to explore monitoring plans for ${where}.`;
+ $('#liveCards').innerHTML=Object.keys(n?LIVE[R]:U).map(c=>liveCard(c,(LIVE[R]||U)[c])).join('');
+ let rest=Object.keys(C).filter(c=>!live(c)); rest=[...POPULAR.filter(c=>rest.includes(c)),...rest.filter(c=>!POPULAR.includes(c))];
+ $('#resCards').innerHTML=(all?rest:rest.slice(0,6)).map(resCard).join('');
+ $('#more').textContent=all?'Show Fewer Countries':`Show All ${rest.length} Countries`;
+ $('#listH').textContent=`Schengen Visa Appointment Availability from ${where}`;
+ $('#listP').textContent=n?'Check reported appointment slots, request booking assistance or subscribe to visa appointment alerts.':'Choose your Schengen destination and explore appointment monitoring plans starting from USD 5.';
+ const sum=L.reduce((t,c)=>t+live(c).slots,0);
+ const st=[['earth-europe',Object.keys(C).length,'Schengen Destinations'],
+  n?['clock',sum.toLocaleString('en-US'),`Reported slots for ${L.map(c=>C[c][0]).join(' and ')}`]:['headset','Our team','Team-assisted appointment checks'],
+  ['bell','From $5','Appointment alert subscriptions']];
+ $('#stats').innerHTML=st.map(x=>`<div class="stat"><i class="fa-solid fa-${x[0]}"></i><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('');
+ $('#note').hidden=!n; $('#note').innerHTML=`<span>Appointment availability last checked: ${CHECKED}. Reported slots may change before booking.</span><button class="btn out" data-toast="Runs your existing refresh"><i class="fa-solid fa-rotate"></i>Refresh Availability</button>`;
+ rows(); hint(); reveal();
+}
+function hint(){const c=$('#dest').value,d=live(c),n=C[c][0],h=$('#hint');h.className='hint '+(d?'live':'res');
+ h.innerHTML=d?`<i class="fa-solid fa-circle-check"></i><span><b>Visa appointment dates reported for ${n}.</b> ${d.state==='live'?`${d.slots} slots reported, earliest ${d.earliest}.`:'No dates to show right now.'}</span>`:`<i class="fa-solid fa-bell"></i><span><b>Looking for a ${n} visa appointment?</b> Select Notify Me to choose a monitoring plan starting from USD 5.</span>`;
+ $('#go').innerHTML=d?'<i class="fa-solid fa-magnifying-glass"></i>Check Visa Appointment Availability':`<i class="fa-solid fa-bell"></i>Notify Me About ${n}`}
+
+/* ============ POPUP ============ */
+const CENTERS = {US:['New York','Los Angeles','Chicago','Houston','San Francisco','Miami']}; // SAMPLE names: load the real centers per residence + destination
+// Per destination: US:{DE:['New York','Chicago'],GR:['Boston']}. A plain list, as above, applies to every destination.
+const PURPOSE = ['Tourism','Business','Visiting family or friends','Study','Other'];
+const MAX = {one:1, five:5, all:0};
+function open_(c){const L=!$('#list').hidden&&centersOf(R,c).includes(F.loc)?[F.loc]:[]; // a filtered location is pre-selected
+ S={c,cov:'one',dur:1,via:'Email',name:'',email:'',phone:'',ctr:L,purpose:PURPOSE[0],date:'',err:{},done:false};
+ draw();if(!$('#dlg').open)$('#dlg').showModal();document.body.classList.add('lock');$('#dB').scrollTop=0}
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const pb=(k,v,h)=>`<button type="button" data-set="${k}" data-v="${v}" aria-pressed="${S[k]==v}">${h}</button>`;
+const er=k=>S.err[k]?`<p class="er" id="e-${k}">${S.err[k]}</p>`:'';
+const bad=k=>S.err[k]?`aria-invalid="true" aria-describedby="e-${k}"`:'';
+const inp=(k,l,t,ac,ph,w)=>`<div class="${w?'w':''}"><label class="lb" for="i-${k}">${l}</label><input class="in" id="i-${k}" data-k="${k}" type="${t}" autocomplete="${ac}" placeholder="${ph}" value="${esc(S[k])}" ${bad(k)}>${er(k)}</div>`;
+function center(n){
+ if(S.cov==='all')return `<div class="w"><span class="lb">Visa application center</span><p class="all">All ${n} centers are included in your plan.</p></div>`;
+ const many=S.cov==='five',opts=['Not sure, help me choose',...centersOf(R,S.c)].filter(x=>!many||!S.ctr.includes(x));
+ return `<div class="w"><label class="lb" for="i-ctr">${many?`Visa application centers (${S.ctr.length} of 5)`:'Visa application center'}</label><select class="in" id="i-ctr" ${bad('ctr')}><option value="">${many&&S.ctr.length?'Add another center':'Select a center'}</option>${opts.map(x=>`<option ${!many&&S.ctr[0]===x?'selected':''}>${x}</option>`).join('')}</select>${many&&S.ctr.length?`<div class="tags">${S.ctr.map(x=>`<button type="button" data-rm="${x}" aria-label="Remove ${x}">${x} &times;</button>`).join('')}</div>`:''}${er('ctr')}</div>`}
+function draw(){const n=C[S.c][0],top=$('#dB').scrollTop;
+ $('#dlg').classList.toggle('small',S.done);
+ $('#dI').innerHTML=img(S.c);$('#dT').textContent=S.done?n:`${n} Visa Appointment Alerts`;
+ $('#dC').innerHTML=`Applying from ${RES[R]}`+(S.done?'':'<span>. Choose your appointment alert subscription for this destination.</span>');
+ if(S.done){$('#dB').innerHTML=`<div class="ok"><i class="fa-solid fa-circle-check"></i><h3>Your alert subscription request for ${n}</h3><p>You selected a USD ${PRICE[S.cov][S.dur]} appointment alert plan for ${n}. This preview does not submit a request or collect payment. Your subscription is not yet active.</p></div>`;
+  $('#dF').innerHTML='<button class="btn pri" data-close>Done</button>';return}
+ const cov=[['one','1 Center','Monitor one application center'],['five','Up to 5 Centers<u>Popular</u>','Monitor multiple eligible centers'],['all',`All ${n} Centers`,'Monitor all eligible centers']];
+ $('#dB').innerHTML=`<div class="cols"><div><h3 class="ct">Appointment Alert Plan</h3>
+  <span class="lb">Application Center Coverage</span><div class="cov">${cov.map(x=>pb('cov',x[0],`<span class="dot"></span><span><b>${x[1]}</b>${x[2]}</span><em>From $${PRICE[x[0]][0]}</em>`)).join('')}</div>
+  <span class="lb gap">Monitoring Duration</span><div class="dur">${DUR.map((x,i)=>pb('dur',i,`<b>$${PRICE[S.cov][i]}</b>${x}`)).join('')}</div>
+  <span class="lb gap">Notify me via</span><div class="seg">${['Email','SMS','Both'].map(x=>pb('via',x,x)).join('')}</div></div>
+ <div><h3 class="ct">Applicant &amp; Contact Details</h3><div class="fs">${inp('name','Applicant name','text','name','Full name',1)}
+  ${inp('email','Email address','email','email','name@example.com',1)}${S.via!=='Email'?inp('phone','Mobile number','tel','tel','Include country code',1):''}${center(n)}
+  <div><label class="lb" for="i-purpose">Purpose of Travel</label><select class="in" id="i-purpose" data-k="purpose">${PURPOSE.map(x=>`<option ${S.purpose===x?'selected':''}>${x}</option>`).join('')}</select></div>
+  ${inp('date','Travel date (optional)','date','off','')}</div></div></div>`;
+ $('#dF').innerHTML=`<div><b>Selected plan: USD ${PRICE[S.cov][S.dur]}</b><p>Subscription activation requires payment. Alerts do not guarantee booking.</p></div><button class="btn pri" id="send"><i class="fa-solid fa-bell"></i>Request Subscription</button>`;
+ $('#dB').scrollTop=top}
+function check(){const e={};
+ if(!S.name.trim())e.name='Enter the applicant name';
+ if(!/^\S+@\S+\.\S+$/.test(S.email))e.email='Enter a valid email address';
+ if(S.via!=='Email'&&S.phone.replace(/\D/g,'').length<7)e.phone='Enter a valid mobile number';
+ if(S.cov!=='all'&&!S.ctr.length)e.ctr='Select a center, or choose “Not sure”';
+ S.err=e;return Object.keys(e)[0]}
+
+/* ============ FILTERS (availability page) ============
+   F = applied filters. The popup edits its own copy, which only counts after "Apply Filters". */
+const NOF={dest:'',loc:'',avail:'',month:'',days:''};
+let F={...NOF};
+const AVAIL={live:'Slots Reported',res:'Team-Assisted'},DAYS={7:'Within 7 days',30:'Within 30 days',90:'Within 90 days'};
+const emoji=c=>c.replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt()));
+const centersOf=(r,c)=>{const x=CENTERS[r]||[];return Array.isArray(x)?x:c?x[c]||[]:[...new Set(Object.values(x).flat())]};
+const slot=(r,c)=>{const d=(LIVE[r]||{})[c];return d&&d.state==='live'?d:null};
+const ym=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const monthsOf=d=>d.months||[ym(d.earliest)];
+const monthName=m=>new Date(m+'-01T00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const inDays=t=>Math.round((new Date(t)-new Date().setHours(0,0,0,0))/864e5);
+function match(r,f,c){const d=slot(r,c);
+ return (!f.dest||f.dest===c)&&(!f.loc||centersOf(r,c).includes(f.loc))&&(!f.avail||(f.avail==='live'?!!d:!(LIVE[r]||{})[c]))&&(!f.month||!!d&&monthsOf(d).includes(f.month))&&(!f.days||!!d&&inDays(d.earliest)<=+f.days)}
+/* Choices that can return something for this residence and destination */
+function choices(r,f){const l=(f.dest?[f.dest]:Object.keys(C)).map(c=>slot(r,c)).filter(Boolean),on=l.length&&f.avail!=='res';
+ return {loc:centersOf(r,f.dest),month:on?[...new Set(l.flatMap(monthsOf))].sort():[],days:on?Object.keys(DAYS):[]}}
+function valid(r,f){const o=choices(r,f),n={...f};for(const k of ['loc','month','days'])if(!o[k].includes(n[k]))n[k]='';return n}
+const fLabel={dest:v=>C[v][0],loc:v=>v,avail:v=>AVAIL[v],month:monthName,days:v=>DAYS[v]};
+function chips(){const on=Object.keys(NOF).filter(k=>F[k]);
+ $('#fcnt').hidden=$('#fclear').hidden=!on.length;$('#fcnt').textContent=on.length;$('#fchips').hidden=!on.length;
+ $('#fchips').innerHTML=on.map(k=>`<button type="button" class="fchip" data-fx="${k}" aria-label="Remove filter: ${fLabel[k](F[k])}">${fLabel[k](F[k])}<i class="fa-solid fa-xmark" aria-hidden="true"></i></button>`).join('')}
+function setF(f){F=valid(R,f);chips();rows()}
+function fRead(){return {dest:$('#f-dest').value,loc:$('#f-loc').value,avail:$('#f-avail').value,month:$('#f-month').value,days:$('#f-days').value}}
+function fFill(r,f){f=valid(r,f);const o=choices(r,f),put=(k,first,list,v)=>{const e=$('#f-'+k);e.innerHTML=(first?`<option value="">${first}</option>`:'')+list.map(([a,b])=>`<option value="${a}">${b}</option>`).join('');e.value=v;e.disabled=!list.length};
+ put('res','',Object.entries(RES).map(([k,v])=>[k,emoji(k)+' '+v.replace('the ','')]),r);
+ put('dest','All Destinations',Object.keys(C).map(c=>[c,emoji(c)+' '+C[c][0]]),f.dest);
+ put('loc','All Locations',o.loc.map(x=>[x,x]),f.loc);
+ put('avail','All',Object.entries(AVAIL),f.avail);
+ put('month','All Months',o.month.map(m=>[m,monthName(m)]),f.month);
+ put('days','Any time',o.days.map(d=>[d,DAYS[d]]),f.days)}
+
+/* ============ ANIMATION ============ */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window);
+if(!still)document.documentElement.classList.add('an');
+function countUp(b){const end=b.textContent;if(!/^[\d,]+$/.test(end))return;const n=+end.replace(/,/g,''),t0=performance.now();
+ (function f(t){const k=Math.min(1,(t-t0)/900);b.textContent=k<1?Math.max(0,Math.round(n*(1-(1-k)**3))).toLocaleString('en-US'):end;if(k<1&&b.isConnected)requestAnimationFrame(f)})(t0)}
+const io=still?null:new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('seen');const b=e.target.matches('.stat')&&e.target.querySelector('b');if(b)countUp(b)}),{threshold:.12});
+function reveal(){if(still)return;$$('.card,.strip section,.sample,.mail,.opt,.stat').forEach(x=>{if(x.classList.contains('rv'))return;
+ const i=[...x.parentElement.children].indexOf(x);x.style.setProperty('--d',x.matches('.mail')?'.25s':(i%3)*.1+'s');x.classList.add('rv');io.observe(x)})}
+
+/* ============ EVENTS ============ */
+function page(p){$('#home').hidden=p!=='home';$('#list').hidden=p!=='list';$$('[data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===p));scrollTo(0,0)}
+/* BOOK APPOINTMENT: connect your form here. Destination and residence are ready to pass on. */
+function bookNow(c){toast(`Opens your booking form: ${C[c][0]}, from ${RES[R]}`) /* e.g. location.href=`/book-appointment?destination=${c}&from=${R}` */}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const D=b.dataset;
+ if(b.getAttribute('href')==='#')e.preventDefault();
+ if(b.getAttribute('href')==='#home'){e.preventDefault();page('home')}
+ if(D.page)page(D.page);
+ else if(D.open){open_(D.open)}
+ else if(D.scroll)$('#'+D.scroll).scrollIntoView();
+ else if(D.book)bookNow(D.book);
+ else if(D.toast)toast(D.toast);
+ else if(D.set){S[D.set]=D.set==='dur'?+D.v:D.v;if(D.set==='cov'){S.ctr=S.ctr.slice(0,MAX[D.v]);delete S.err.ctr}draw();$(`[data-set="${D.set}"][data-v="${D.v}"]`).focus({preventScroll:true})}
+ else if('close' in D||b.id==='close')$('#dlg').close();
+ else if(D.rm){S.ctr=S.ctr.filter(x=>x!==D.rm);draw();$('#i-ctr').focus()}
+ else if(b.id==='send'){const k=check();S.done=!k;draw();k?$('#i-'+k).focus():$('#dF button').focus()}
+ else if(b.id==='more'){all=!all;render();if(!all)$('#reserve').scrollIntoView()}
+});
+$('#dlg').addEventListener('close',()=>document.body.classList.remove('lock'));
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#dB').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;if(S.err[k]){delete S.err[k];e.target.removeAttribute('aria-invalid');$('#e-'+k)?.remove()}}});
+$('#dB').addEventListener('change',e=>{if(e.target.id!=='i-ctr'||!e.target.value)return;const v=e.target.value;if(S.cov==='one')S.ctr=[v];else if(S.ctr.length<5)S.ctr.push(v);else toast('You can choose up to 5 centers');delete S.err.ctr;draw();$('#i-ctr').focus()});
+$('#finder').addEventListener('submit',e=>{e.preventDefault();const c=$('#dest').value;if(live(c)){setF({...NOF,dest:c});page('list')}else open_(c)});
+$('#dest').addEventListener('change',hint);$('#q').addEventListener('input',rows);
+$('#fopen').addEventListener('click',()=>{fFill(R,F);$('#fdlg').showModal();document.body.classList.add('lock')});
+$('#fform').addEventListener('change',()=>fFill($('#f-res').value,fRead()));
+$('#fform').addEventListener('submit',e=>{e.preventDefault();const f=fRead();R=$('#f-res').value;F=f;render();$('#fdlg').close()});
+$('#freset').addEventListener('click',()=>fFill(R,NOF));
+$('#fclose').addEventListener('click',()=>$('#fdlg').close());
+$('#fdlg').addEventListener('close',()=>document.body.classList.remove('lock'));
+$('#fdlg').addEventListener('click',e=>{if(e.target===$('#fdlg'))$('#fdlg').close()});
+$('#fclear').addEventListener('click',()=>{setF(NOF);$('#fopen').focus()});
+$('#fchips').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(b){setF({...F,[b.dataset.fx]:''});$('#fopen').focus()}});
+$('#mk').addEventListener('change',e=>document.body.classList.toggle('mark',e.target.checked));
+$$('.resid').forEach(s=>{s.innerHTML=Object.entries(RES).map(([k,v])=>`<option value="${k}">${v.replace('the ','')}</option>`).join('');s.addEventListener('change',e=>{R=e.target.value;render()})});
+$('#dest').innerHTML=Object.keys(C).map(c=>`<option value="${c}">${C[c][0]}</option>`).join('');
+render();page('home');
+/* Links from other pages: ?destination=DE (optional &from=US) opens the filtered list */
+{const p=new URLSearchParams(location.search),c=(p.get('destination')||'').toUpperCase(),r=(p.get('from')||'').toUpperCase();if(RES[r]){R=r;render()}if(C[c]){setF({...NOF,dest:c});page('list')}}
+</script>
+</body></html>
