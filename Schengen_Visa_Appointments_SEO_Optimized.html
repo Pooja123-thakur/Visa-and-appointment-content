@@ -130,9 +130,6 @@ dialog.small{width:min(500px,100% - 32px)}
 .dh h2{font-size:20px}.dh p{font-size:14.5px;line-height:1.4;margin-top:2px}.dh .flag{width:44px;height:32px;border-radius:6px}
 .x{margin-left:auto;border:0;background:#f1f5f9;border-radius:50%;width:40px;height:40px;flex:none}.x:hover{background:#e2e8f0}
 .db{overflow:auto;flex:1}
-.cols{display:grid;grid-template-columns:1fr 1fr}
-.cols>div{padding:22px 28px 26px}.cols>div:first-child{background:var(--soft);border-right:1px solid var(--line)}
-.ct{font:700 16.5px/1.3 "Manrope Variable",Manrope,sans-serif;color:var(--ink);margin-bottom:14px}
 .lb{display:block;font-weight:600;font-size:14px;line-height:1.3;color:#334155;margin:0 0 7px}
 .gap{margin-top:18px}
 .cov{display:grid;gap:8px}
@@ -156,8 +153,8 @@ dialog.small{width:min(500px,100% - 32px)}
 .df{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 28px;border-top:1px solid var(--line);background:#fff}
 .df b{display:block;color:var(--ink);font-size:15.5px;line-height:1.35}.df p{font-size:13.5px;line-height:1.45}.df .btn{min-height:50px;min-width:250px;font-size:16px;flex:none}
 .small .df{justify-content:center}.small .db{padding:14px 28px 24px}
-@media(max-width:760px){dialog,dialog.small{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}.cols{grid-template-columns:1fr}.cols>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
- .dh,.cols>div,.df{padding-left:18px;padding-right:18px}.df{flex-direction:column;align-items:stretch;gap:10px;text-align:center;padding-top:12px;padding-bottom:14px}.df .btn{width:100%}.dh{padding-top:12px;padding-bottom:12px}.dh h2{font-size:18px}.dh p span{display:none}.dh .flag{width:38px;height:28px}}
+@media(max-width:760px){dialog,dialog.small{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+ .dh,.df{padding-left:18px;padding-right:18px}.df{flex-direction:column;align-items:stretch;gap:10px;text-align:center;padding-top:12px;padding-bottom:14px}.df .btn{width:100%}.dh{padding-top:12px;padding-bottom:12px}.dh h2{font-size:18px}.dh .flag{width:38px;height:28px}}
 #dI{display:flex}
 @media(max-width:400px){.fs{gap:14px 10px}}
 .ok{text-align:center;padding:16px 0}.ok>i{font-size:46px;color:#059669}.ok h3{font-size:21px;margin:14px 0 8px}.ok .btn{margin-top:18px}
@@ -306,6 +303,30 @@ table{border-color:var(--rule)}th{background:var(--navy);padding:15px 18px}@medi
 @media(max-width:620px){.fbar{width:100%}}
 @media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr);gap:14px}.fopen{width:100%}}
 .lmore p{margin:14px 0 20px}@media(min-width:961px){.lmore{position:sticky;top:96px}}@media(max-width:620px){.lmore .btn{width:100%}}
+
+/* ===== Alert popup: three short steps ===== */
+#dlg:not(.small){width:min(620px,100% - 32px)}
+#dlg .dh{border-bottom:0;padding:22px 32px 16px}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 32px;list-style:none;margin:0}.stp:empty{display:none}
+.stp button{display:block;width:100%;border:0;border-top:4px solid #e2e8f0;background:none;padding:8px 0 4px;text-align:left;font-weight:600;font-size:13.5px;line-height:1.3;color:var(--mute);transition:border-color .25s}
+.stp .on button{border-color:var(--blue);color:var(--ink)}.stp .past button{border-color:#93b4f5;color:var(--blue-d);cursor:pointer}.stp button:disabled{cursor:default;opacity:1}
+#dlg:not(.small) .db{padding:24px 32px 30px}
+.sh{font:800 23px/1.25 "Manrope Variable",Manrope,sans-serif;color:var(--ink);letter-spacing:-.01em;outline:0}
+.sp{font-size:15px;line-height:1.5;margin:5px 0 22px}
+.db .gap{margin-top:24px}.fine{font-size:13.5px;line-height:1.5;color:var(--mute);margin-top:20px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;outline:0}
+.pick button{border:1.5px solid #d7dee8;border-radius:12px;background:#fff;min-height:78px;padding:10px 6px;text-align:center;font-size:13.5px;line-height:1.35;color:var(--mute);transition:border-color .2s,background .2s}
+.pick b{display:block;font:700 16.5px/1.35 "Manrope Variable",Manrope,sans-serif;color:var(--ink)}
+.pick button:hover{border-color:#93b4f5}.pick [aria-pressed=true]{border-color:var(--blue);background:var(--tint);box-shadow:inset 0 0 0 1px var(--blue);color:#334155}
+.flex{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:166px;margin-top:16px;padding:18px;border-radius:12px;background:var(--tint);font-size:15px;line-height:1.5}
+.flex i{font-size:26px;color:var(--blue);margin-bottom:10px}.flex b{color:var(--ink);font-size:16.5px}
+#dlg:not(.small) .df{padding:16px 32px;gap:14px}#dlg:not(.small) .df .btn{min-width:0;padding-inline:24px}
+.nav{display:flex;gap:10px;flex:none}.df p span{white-space:nowrap}
+@keyframes stepin{from{opacity:0;transform:translateY(8px)}}.db .new{animation:stepin .28s ease-out}
+@media(max-width:760px){#dlg .dh{padding:16px 18px 12px}.stp{padding:0 18px}#dlg:not(.small) .db{padding:20px 18px 24px}#dlg:not(.small) .df{padding:12px 18px 14px}}
+@media(max-width:560px){.sh{font-size:20.5px}.sp{margin-bottom:18px}.pick.wk{grid-template-columns:repeat(2,minmax(0,1fr))}.pick button{min-height:70px}#dlg:not(.small) .nav .btn{width:auto;white-space:nowrap;padding-inline:18px}#dlg .nav .pri{flex:1}.dur{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:360px){#dlg:not(.small) .nav .btn{padding-inline:10px;font-size:15px}.nav .fa-bell{display:none}.pick button{padding-inline:2px}.pick b{font-size:15px}}
+@media(min-width:561px) and (max-width:760px){#dlg:not(.small) .df{flex-direction:row;align-items:center;text-align:left}#dlg .df .btn{width:auto}}
 </style>
 <link rel="canonical" href="https://www.schengenvisaitinerary.com/visa-appointments">
 <meta property="og:url" content="https://www.schengenvisaitinerary.com/visa-appointments">
@@ -428,6 +449,7 @@ table{border-color:var(--rule)}th{background:var(--navy);padding:15px 18px}@medi
 <!-- ================= SUBSCRIBE POPUP (countries without reported dates) ================= -->
 <dialog id="dlg" aria-labelledby="dT">
  <div class="dh"><span id="dI"></span><div><h2 id="dT"></h2><p id="dC"></p></div><button class="x" id="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+ <ol class="stp" id="dS" aria-label="Steps"></ol>
  <div class="db" id="dB"></div><div class="df" id="dF"></div>
 </dialog>
 
@@ -504,39 +526,64 @@ const CENTERS = {US:['New York','Los Angeles','Chicago','Houston','San Francisco
 const PURPOSE = ['Tourism','Business','Visiting family or friends','Study','Other'];
 const MAX = {one:1, five:5, all:0};
 function open_(c){const L=!$('#list').hidden&&centersOf(R,c).includes(F.loc)?[F.loc]:[]; // a filtered location is pre-selected
- S={c,cov:'one',dur:1,via:'Email',name:'',email:'',phone:'',ctr:L,purpose:PURPOSE[0],date:'',err:{},done:false};
+ S={c,step:1,when:'month',slot:'',cov:'one',dur:1,via:'Email',name:'',email:'',phone:'',ctr:L,purpose:PURPOSE[0],date:'',err:{},done:false};
  draw();if(!$('#dlg').open)$('#dlg').showModal();document.body.classList.add('lock');$('#dB').scrollTop=0}
+/* Step 1: when the appointment is needed. S.when = month | week | any, S.slot = '2027-01' or the Monday '2027-01-04' */
+const STEPS=['When','Plan','Details'],WHEN={month:'Month',week:'Week',any:'I’m flexible'},COV={one:'1 center',five:'Up to 5 centers',all:'All centers'};
+const day=(d,o)=>d.toLocaleDateString('en-GB',o),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function monthOpts(){const t=new Date(),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate(),skip=last-t.getDate()<7?1:0; // a month that is almost over is left out
+ return Array.from({length:6},(_,i)=>{const d=new Date(t.getFullYear(),t.getMonth()+skip+i,1);return [iso(d).slice(0,7),day(d,{month:'long'}),d.getFullYear()]})}
+function weekSpan(v){const a=new Date(v+'T00:00'),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6),m={day:'numeric',month:'short'};
+ return `${day(a,a.getMonth()===b.getMonth()?{day:'numeric'}:m)} – ${day(b,m)}`}
+function weekOpts(){const t=new Date(),w=(t.getDay()+6)%7,skip=w>4?1:0; // on a weekend, start with next week
+ return Array.from({length:6},(_,i)=>{const n=i+skip,v=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()-w+n*7));return [v,weekSpan(v),n===0?'This week':n===1?'Next week':`In ${n} weeks`]})}
+const whenText=()=>S.when==='any'?'Flexible dates':!S.slot?'':S.when==='month'?monthName(S.slot):weekSpan(S.slot);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const pb=(k,v,h)=>`<button type="button" data-set="${k}" data-v="${v}" aria-pressed="${S[k]==v}">${h}</button>`;
 const er=k=>S.err[k]?`<p class="er" id="e-${k}">${S.err[k]}</p>`:'';
 const bad=k=>S.err[k]?`aria-invalid="true" aria-describedby="e-${k}"`:'';
 const inp=(k,l,t,ac,ph,w)=>`<div class="${w?'w':''}"><label class="lb" for="i-${k}">${l}</label><input class="in" id="i-${k}" data-k="${k}" type="${t}" autocomplete="${ac}" placeholder="${ph}" value="${esc(S[k])}" ${bad(k)}>${er(k)}</div>`;
-function center(n){
- if(S.cov==='all')return `<div class="w"><span class="lb">Visa application center</span><p class="all">All ${n} centers are included in your plan.</p></div>`;
+function center(){
  const many=S.cov==='five',opts=['Not sure, help me choose',...centersOf(R,S.c)].filter(x=>!many||!S.ctr.includes(x));
  return `<div class="w"><label class="lb" for="i-ctr">${many?`Visa application centers (${S.ctr.length} of 5)`:'Visa application center'}</label><select class="in" id="i-ctr" ${bad('ctr')}><option value="">${many&&S.ctr.length?'Add another center':'Select a center'}</option>${opts.map(x=>`<option ${!many&&S.ctr[0]===x?'selected':''}>${x}</option>`).join('')}</select>${many&&S.ctr.length?`<div class="tags">${S.ctr.map(x=>`<button type="button" data-rm="${x}" aria-label="Remove ${x}">${x} &times;</button>`).join('')}</div>`:''}${er('ctr')}</div>`}
 function draw(){const n=C[S.c][0],top=$('#dB').scrollTop;
  $('#dlg').classList.toggle('small',S.done);
  $('#dI').innerHTML=img(S.c);$('#dT').textContent=S.done?n:`${n} Visa Appointment Alerts`;
- $('#dC').innerHTML=`Applying from ${RES[R]}`+(S.done?'':'<span>. Choose your appointment alert subscription for this destination.</span>');
- if(S.done){$('#dB').innerHTML=`<div class="ok"><i class="fa-solid fa-circle-check"></i><h3>Your alert subscription request for ${n}</h3><p>You selected a USD ${PRICE[S.cov][S.dur]} appointment alert plan for ${n}. This preview does not submit a request or collect payment. Your subscription is not yet active.</p></div>`;
+ $('#dC').textContent=`Applying from ${RES[R]}`;
+ $('#dS').innerHTML=S.done?'':STEPS.map((x,i)=>{const k=i+1;return `<li class="${k===S.step?'on':k<S.step?'past':''}"><button type="button" data-step="${k}" ${k<S.step?'':'disabled'} ${k===S.step?'aria-current="step"':''}>${k}. ${x}</button></li>`}).join('');
+ if(S.done){$('#dB').innerHTML=`<div class="ok"><i class="fa-solid fa-circle-check"></i><h3>Your alert subscription request for ${n}</h3><p>You selected a USD ${PRICE[S.cov][S.dur]} appointment alert plan for ${n} (${whenText()}). This preview does not submit a request or collect payment. Your subscription is not yet active.</p></div>`;
   $('#dF').innerHTML='<button class="btn pri" data-close>Done</button>';return}
  const cov=[['one','1 Center','Monitor one application center'],['five','Up to 5 Centers<u>Popular</u>','Monitor multiple eligible centers'],['all',`All ${n} Centers`,'Monitor all eligible centers']];
- $('#dB').innerHTML=`<div class="cols"><div><h3 class="ct">Appointment Alert Plan</h3>
-  <span class="lb">Application Center Coverage</span><div class="cov">${cov.map(x=>pb('cov',x[0],`<span class="dot"></span><span><b>${x[1]}</b>${x[2]}</span><em>From $${PRICE[x[0]][0]}</em>`)).join('')}</div>
-  <span class="lb gap">Monitoring Duration</span><div class="dur">${DUR.map((x,i)=>pb('dur',i,`<b>$${PRICE[S.cov][i]}</b>${x}`)).join('')}</div>
-  <span class="lb gap">Notify me via</span><div class="seg">${['Email','SMS','Both'].map(x=>pb('via',x,x)).join('')}</div></div>
- <div><h3 class="ct">Applicant &amp; Contact Details</h3><div class="fs">${inp('name','Applicant name','text','name','Full name',1)}
-  ${inp('email','Email address','email','email','name@example.com',1)}${S.via!=='Email'?inp('phone','Mobile number','tel','tel','Include country code',1):''}${center(n)}
-  <div><label class="lb" for="i-purpose">Purpose of Travel</label><select class="in" id="i-purpose" data-k="purpose">${PURPOSE.map(x=>`<option ${S.purpose===x?'selected':''}>${x}</option>`).join('')}</select></div>
-  ${inp('date','Travel date (optional)','date','off','')}</div></div></div>`;
- $('#dF').innerHTML=`<div><b>Selected plan: USD ${PRICE[S.cov][S.dur]}</b><p>Subscription activation requires payment. Alerts do not guarantee booking.</p></div><button class="btn pri" id="send"><i class="fa-solid fa-bell"></i>Request Subscription</button>`;
+ const head=(t,p)=>`<h3 class="sh" id="sh" tabindex="-1" autofocus>${t}</h3><p class="sp">${p}</p>`;
+ const body=S.step===1?()=>{const o=S.when==='month'?monthOpts():weekOpts();
+  return `${head('When do you need your appointment?','Pick the month or week that suits you best.')}
+  <div class="seg" role="group" aria-label="Choose by">${Object.keys(WHEN).map(x=>pb('when',x,WHEN[x])).join('')}</div>
+  ${S.when==='any'?'<div class="flex"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><b>Any date works for me</b>We’ll note that you can take the earliest appointment.</div>'
+   :`<div class="pick ${S.when==='week'?'wk':''}" id="i-slot" tabindex="-1" role="group" aria-labelledby="sh" ${S.err.slot?'aria-describedby="e-slot"':''}>${o.map(x=>pb('slot',x[0],`<b>${x[1]}</b>${x[2]}`)).join('')}</div>${er('slot')}`}`}
+ :S.step===2?()=>`${head('Choose your alert plan','Select how many centers to monitor, and for how long.')}
+  <span class="lb">Application center coverage</span><div class="cov">${cov.map(x=>pb('cov',x[0],`<span class="dot"></span><span><b>${x[1]}</b>${x[2]}</span><em>From $${PRICE[x[0]][0]}</em>`)).join('')}</div>
+  ${S.cov==='all'?'':`<div class="gap">${center()}</div>`}
+  <span class="lb gap">Monitoring duration</span><div class="dur">${DUR.map((x,i)=>pb('dur',i,`<b>$${PRICE[S.cov][i]}</b>${x}`)).join('')}</div>`
+ :()=>`${head('Where should we send your alerts?','Add the applicant’s details to finish your request.')}
+  <div class="fs"><div class="w"><span class="lb">Notify me via</span><div class="seg" role="group" aria-label="Notify me via">${['Email','SMS','Both'].map(x=>pb('via',x,x)).join('')}</div></div>
+  ${inp('name','Applicant name','text','name','Full name',1)}
+  ${inp('email','Email address','email','email','name@example.com',1)}${S.via!=='Email'?inp('phone','Mobile number','tel','tel','Include country code',1):''}
+  <div><label class="lb" for="i-purpose">Purpose of travel</label><select class="in" id="i-purpose" data-k="purpose">${PURPOSE.map(x=>`<option ${S.purpose===x?'selected':''}>${x}</option>`).join('')}</select></div>
+  ${inp('date','Travel date (optional)','date','off','')}</div>
+  <p class="fine">Subscription activation requires payment. Alerts do not guarantee booking.</p>`;
+ $('#dB').innerHTML=`<div>${body()}</div>`;
+ $('#dF').innerHTML=`<div>${S.step===1?`<b>${whenText()||'Plans from USD 5'}</b>`:`<b>Selected plan: USD ${PRICE[S.cov][S.dur]}</b><p>${[whenText(),COV[S.cov],DUR[S.dur]].map(x=>`<span>${x}</span>`).join(' · ')}</p>`}</div>
+  <div class="nav">${S.step>1?`<button type="button" class="btn out" data-step="${S.step-1}">Back</button>`:''}${S.step<3?'<button type="button" class="btn pri" id="next">Continue</button>':'<button type="button" class="btn pri" id="send"><i class="fa-solid fa-bell"></i>Request Subscription</button>'}</div>`;
  $('#dB').scrollTop=top}
+function go(k){S.step=k;S.err={};draw();$('#dB').scrollTop=0;$('#dB').firstElementChild.classList.add('new');$('#sh').focus({preventScroll:true})}
+/* Checks the current step only; returns the first field with a problem */
 function check(){const e={};
+ if(S.step===1&&S.when!=='any'&&!S.slot)e.slot=`Choose a ${S.when}, or select “${WHEN.any}”`;
+ if(S.step===2&&S.cov!=='all'&&!S.ctr.length)e.ctr='Select a center, or choose “Not sure”';
+ if(S.step===3){
  if(!S.name.trim())e.name='Enter the applicant name';
  if(!/^\S+@\S+\.\S+$/.test(S.email))e.email='Enter a valid email address';
- if(S.via!=='Email'&&S.phone.replace(/\D/g,'').length<7)e.phone='Enter a valid mobile number';
- if(S.cov!=='all'&&!S.ctr.length)e.ctr='Select a center, or choose “Not sure”';
+ if(S.via!=='Email'&&S.phone.replace(/\D/g,'').length<7)e.phone='Enter a valid mobile number'}
  S.err=e;return Object.keys(e)[0]}
 
 /* ============ FILTERS (availability page) ============
@@ -593,9 +640,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  else if(D.scroll)$('#'+D.scroll).scrollIntoView();
  else if(D.book)bookNow(D.book);
  else if(D.toast)toast(D.toast);
- else if(D.set){S[D.set]=D.set==='dur'?+D.v:D.v;if(D.set==='cov'){S.ctr=S.ctr.slice(0,MAX[D.v]);delete S.err.ctr}draw();$(`[data-set="${D.set}"][data-v="${D.v}"]`).focus({preventScroll:true})}
+ else if(D.set){S[D.set]=D.set==='dur'?+D.v:D.v;if(D.set==='cov'){S.ctr=S.ctr.slice(0,MAX[D.v]);delete S.err.ctr}if(D.set==='when')S.slot='';if(D.set==='when'||D.set==='slot')delete S.err.slot;draw();$(`[data-set="${D.set}"][data-v="${D.v}"]`).focus({preventScroll:true})}
  else if('close' in D||b.id==='close')$('#dlg').close();
  else if(D.rm){S.ctr=S.ctr.filter(x=>x!==D.rm);draw();$('#i-ctr').focus()}
+ else if(D.step)go(+D.step);
+ else if(b.id==='next'){const k=check();if(k){draw();$('#i-'+k).focus()}else go(S.step+1)}
  else if(b.id==='send'){const k=check();S.done=!k;draw();k?$('#i-'+k).focus():$('#dF button').focus()}
  else if(b.id==='more'){all=!all;render();if(!all)$('#reserve').scrollIntoView()}
 });
